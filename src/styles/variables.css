@@ -1,25 +1,77 @@
 /* Colores y fuentes del sitio.
+   Tokens: ~/Proyectos/cartoony-design-system/tokens.css
    El modo oscuro es el que se ve por defecto.
    El modo claro se activa poniendo data-theme="light" en la etiqueta <html>. */
 
 :root {
+    color-scheme: dark;
+
     /* Modo oscuro: negro y rojo */
     --bg: #000000;
     --navbar-bg: #302F2D;
+    --surface: #161513;
+    --surface-raised: #302F2D;
+    --border: #3A3937;
+    --border-strong: #6A6A6A;
+
     --accent: #A20000;
+    --accent-text: #FF6666;
+    --accent-soft: #2B0808;
+    --on-accent: #FFFFFF;
+    --focus: var(--accent-text);
+
     --text: #FDFDFD;
     --text-soft: #E0E0E0;
+    --secondary: #A3A3A3;
+    --secondary-soft: #1F1E1D;
 
     /* Fuentes */
-    --font-mono: ui-monospace, Consolas, "Courier New", monospace;
-    --font-sans: Inter, Arial, Helvetica, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, "DejaVu Sans Mono", monospace;
+    --font-sans: Inter, "Segoe UI", system-ui, Arial, Helvetica, sans-serif;
+
+    /* Forma */
+    --radius-pill: 999px;
+    --radius-card: 1rem;
+    --radius-round: 50%;
+
+    /* Espaciado (base 4px) */
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --space-5: 1.25rem;
+    --space-7: 1.75rem;
+    --space-10: 2.5rem;
+    --space-14: 3.5rem;
+    --space-18: 4.5rem;
+    --space-24: 6rem;
+    --space-36: 9rem;
+
+    /* Movimiento */
+    --ease: cubic-bezier(0.4, 0, 0.2, 1);
+    --dur-fast: 0.15s;
+    --dur-base: 0.2s;
 }
 
 [data-theme="light"] {
+    color-scheme: light;
+
     /* Modo claro: blanco y morado */
     --bg: #FFFFFF;
     --navbar-bg: #D9D9D9;
+    --surface: #F4F2F5;
+    --surface-raised: #D9D9D9;
+    --border: #C9C6CC;
+    --border-strong: #808080;
+
     --accent: #AF10A0;
+    --accent-text: #A50E97;
+    --accent-soft: #F7EAF6;
+    --on-accent: #FFFFFF;
+    --focus: var(--accent-text);
+
     --text: #404040;
     --text-soft: #404040;
+    --secondary: #6B6B6B;
+    --secondary-soft: #ECECEC;
 }

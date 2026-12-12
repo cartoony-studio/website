@@ -5,16 +5,18 @@ import "../styles/global.css";
 interface Props {
   title?: string;
   description?: string;
+  lang?: string;
 }
 
 const {
   title = "Cartoony Studio",
-  description = "Software that empowers ideas."
+  description = "Software that empowers ideas.",
+  lang = "en"
 } = Astro.props;
 ---
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang={lang}>
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -26,8 +28,11 @@ const {
 
     <!-- Recuerda el tema elegido antes de dibujar la página -->
     <script is:inline>
-        const temaGuardado = localStorage.getItem("tema");
-        if (temaGuardado) {
+        const temaEnUrl = new URLSearchParams(location.search).get("theme");
+        const temaGuardado = temaEnUrl === "light" || temaEnUrl === "dark"
+            ? temaEnUrl
+            : localStorage.getItem("tema");
+        if (temaGuardado === "light" || temaGuardado === "dark") {
             document.documentElement.dataset.theme = temaGuardado;
         }
     </script>
