@@ -1,7 +1,7 @@
 ---
-import Layout from "../layouts/Layout.astro";
-import Navbar from "../components/Navbar.astro";
-import Footer from "../components/Footer.astro";
+import Layout from "../../layouts/Layout.astro";
+import Navbar from "../../components/Navbar.astro";
+import Footer from "../../components/Footer.astro";
 
 const appUrl = "https://chat.cartoonystudio.xyz";
 const repoUrl = "https://github.com/cartoony-studio/cartoony-chat";
@@ -17,6 +17,7 @@ const repoUrl = "https://github.com/cartoony-studio/cartoony-chat";
     <main>
         <section class="container hero">
             <div class="hero-copy">
+                <a class="volver" href="/cartoony-series"><span aria-hidden="true">←</span> Cartoony Series</a>
                 <p class="kicker">Cartoony Series · 01</p>
                 <h1 class="h1">Un chat que dice <span class="accent">lo justo</span>.</h1>
                 <p class="lead">Cartoony Chat es un mensajero de solo texto con alma de terminal. Sin fotos, sin audio, sin llamadas. Guarda tres mensajes y olvida el resto.</p>
@@ -212,6 +213,15 @@ const repoUrl = "https://github.com/cartoony-studio/cartoony-chat";
         align-items: center;
         padding-block: clamp(4rem, 9vw, 7rem);
     }
+    .volver {
+        display: inline-block;
+        margin-bottom: 1.1rem;
+        font-size: 0.68rem;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--secondary);
+    }
+    .volver:hover { color: var(--accent-text); }
     .hero-copy .kicker { margin-bottom: 1.2rem; }
     .hero .h1 { margin-bottom: 1.5rem; }
     .hero .lead { margin-bottom: 2rem; }

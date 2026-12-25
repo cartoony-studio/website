@@ -18,13 +18,16 @@ const current = Astro.url.pathname.replace(/\/+$/, "") || "/";
     <a class="logo" href="/">Cartoony Studio</a>
 
     <nav class="links" aria-label="Main">
-        {links.map((link) => (
-            <a
-                href={link.href}
-                class:list={["link", { active: current === link.href }]}
-                aria-current={current === link.href ? "page" : undefined}
-            >{link.label}</a>
-        ))}
+        {links.map((link) => {
+            const activo = current === link.href || current.startsWith(`${link.href}/`);
+            return (
+                <a
+                    href={link.href}
+                    class:list={["link", { active: activo }]}
+                    aria-current={activo ? "page" : undefined}
+                >{link.label}</a>
+            );
+        })}
     </nav>
 
     <button class="theme-toggle" id="theme-toggle" aria-label="Switch theme">
