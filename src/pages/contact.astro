@@ -1,26 +1,179 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import Navbar from "../components/Navbar.astro";
-import PageHeader from "../components/PageHeader.astro";
-import Placeholder from "../components/Placeholder.astro";
 import Footer from "../components/Footer.astro";
+
+const correo = "contacto@cartoonystudio.xyz";
+const telefono = "+57 311 786 2632";
+const whatsapp = "https://wa.me/573117862632";
+const llamada = "tel:+573117862632";
+const github = "https://github.com/cartoony-studio";
 ---
 
 <Layout
-    title="Contact — Cartoony Studio"
-    description="Tell us what you need: a tool, a fix, or an idea worth building."
+    lang="es"
+    title="Contacto | Cartoony Studio"
+    description="Escríbenos por correo a contacto@cartoonystudio.xyz o por WhatsApp al +57 311 786 2632."
 >
     <Navbar />
 
     <main>
-        <PageHeader
-            kicker="Contact"
-            title="Let's talk."
-            lead="A tool you need, a fix you can't find, or an idea worth building — tell us about it."
-        />
+        <section class="container cabecera">
+            <p class="kicker">Contacto</p>
+            <h1 class="h1">Escríbenos <span class="accent">directo</span>.</h1>
+            <p class="lead">Un correo o un mensaje de WhatsApp llega a la misma persona. Cuéntanos qué necesitas y te respondemos por ahí mismo.</p>
+        </section>
 
-        <Placeholder note="Contact details are coming soon." />
+        <section class="container" aria-label="Datos de contacto">
+            <div class="canales">
+                <article class="canal">
+                    <p class="canal-tipo">Correo</p>
+                    <h2 class="h3 canal-valor">
+                        <a href={`mailto:${correo}`}>{correo}</a>
+                    </h2>
+                    <p class="canal-desc">Para propuestas, dudas o lo que prefieras dejar por escrito.</p>
+                    <div class="canal-acciones">
+                        <a class="btn btn-accent" href={`mailto:${correo}`}>Escribir correo</a>
+                    </div>
+                </article>
+
+                <article class="canal">
+                    <p class="canal-tipo">WhatsApp</p>
+                    <h2 class="h3 canal-valor">
+                        <a href={whatsapp} target="_blank" rel="noopener noreferrer">{telefono}</a>
+                    </h2>
+                    <p class="canal-desc">Para lo corto y lo que necesita respuesta rápida.</p>
+                    <div class="canal-acciones">
+                        <a class="btn" href={whatsapp} target="_blank" rel="noopener noreferrer">Abrir WhatsApp</a>
+                        <a class="btn" href={llamada}>Llamar</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="container apartados" aria-label="Para qué escribir">
+            <p class="kicker">Para qué escribir</p>
+            <div class="temas">
+                <a class="tema" href="/services">
+                    <span class="tema-nombre">Software a medida</span>
+                    <span class="tema-pie">Ver servicios <span aria-hidden="true">→</span></span>
+                </a>
+                <a class="tema" href="/cartoony-series">
+                    <span class="tema-nombre">Cartoony Series</span>
+                    <span class="tema-pie">Ver programas <span aria-hidden="true">→</span></span>
+                </a>
+                <a class="tema" href="/recepcionista">
+                    <span class="tema-nombre">Recepcionista virtual</span>
+                    <span class="tema-pie">Ver la demo <span aria-hidden="true">→</span></span>
+                </a>
+            </div>
+            <p class="small pie">
+                El código de algunos proyectos está en <a href={github} target="_blank" rel="noopener noreferrer">github.com/cartoony-studio</a>.
+            </p>
+        </section>
     </main>
 
     <Footer />
 </Layout>
+
+<style>
+    .cabecera {
+        padding-block: clamp(4rem, 9vw, 6.5rem) clamp(2.5rem, 5vw, 4rem);
+    }
+    .cabecera .kicker { margin-bottom: 1.1rem; }
+    .cabecera .h1 { margin-bottom: 1.4rem; }
+    .cabecera .lead { max-width: 48ch; }
+
+    .canales {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+    }
+    .canal {
+        display: flex;
+        flex-direction: column;
+        padding: 1.6rem;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-card);
+        background: var(--surface);
+    }
+    .canal-tipo {
+        margin: 0 0 0.8rem;
+        font-size: 0.64rem;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--secondary);
+    }
+    .canal-valor {
+        margin: 0 0 0.6rem;
+        font-size: clamp(1.05rem, 2.2vw, 1.4rem);
+        line-height: 1.25;
+        letter-spacing: -0.02em;
+        overflow-wrap: anywhere;
+    }
+    .canal-valor a {
+        color: var(--text);
+        text-decoration: none;
+    }
+    .canal-valor a:hover { color: var(--accent-text); }
+    .canal-desc {
+        margin: 0 0 1.5rem;
+        font-size: 0.88rem;
+        line-height: 1.6;
+        color: var(--text-soft);
+    }
+    .canal-acciones {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.65rem;
+        margin-top: auto;
+    }
+
+    .apartados {
+        padding-top: clamp(3rem, 6vw, 4.5rem);
+    }
+    .apartados .kicker { margin-bottom: 1rem; }
+    .temas {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        border-top: 1px solid var(--border);
+    }
+    .tema {
+        display: flex;
+        flex-direction: column;
+        gap: 0.35rem;
+        padding: 1.3rem 1.25rem 1.3rem 0;
+        border-bottom: 1px solid var(--border);
+        color: var(--text);
+        text-decoration: none;
+    }
+    .tema + .tema {
+        border-left: 1px solid var(--border);
+        padding-left: 1.25rem;
+    }
+    .tema-nombre {
+        font-size: 0.95rem;
+        font-weight: 600;
+    }
+    .tema-pie {
+        font-size: 0.68rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--secondary);
+        transition: color var(--dur-fast) var(--ease);
+    }
+    .tema:hover .tema-nombre { color: var(--accent-text); }
+    .tema:hover .tema-pie { color: var(--accent-text); }
+
+    .pie { margin-top: 1.4rem; }
+
+    @media (max-width: 760px) {
+        .canales { grid-template-columns: 1fr; }
+        .temas { grid-template-columns: 1fr; }
+        .tema { padding: 1.1rem 0; }
+        .tema + .tema {
+            border-left: 0;
+            padding-left: 0;
+        }
+    }
+</style>
