@@ -1,26 +1,444 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import Navbar from "../components/Navbar.astro";
-import PageHeader from "../components/PageHeader.astro";
-import Placeholder from "../components/Placeholder.astro";
 import Footer from "../components/Footer.astro";
+
+const appUrl = "https://chat.cartoonystudio.xyz";
+const repoUrl = "https://github.com/cartoony-studio/cartoony-chat";
 ---
 
 <Layout
-    title="Cartoony Series — Cartoony Studio"
-    description="Small programs that do one thing well. Free to use, kept alive by donations."
+    lang="es"
+    title="Cartoony Chat — Cartoony Series | Cartoony Studio"
+    description="Un chat minimalista de solo texto. Sin fotos, sin audio, sin llamadas. Cuenta con usuario y contraseña, contacto por código y solo los últimos tres mensajes."
 >
     <Navbar />
 
     <main>
-        <PageHeader
-            kicker="Cartoony Series"
-            title="Small programs, made with care."
-            lead="Little tools that do one thing well. Free to use, kept alive by donations."
-        />
+        <section class="container hero">
+            <div class="hero-copy">
+                <p class="kicker">Cartoony Series · 01</p>
+                <h1 class="h1">Un chat que dice <span class="accent">lo justo</span>.</h1>
+                <p class="lead">Cartoony Chat es un mensajero de solo texto con alma de terminal. Sin fotos, sin audio, sin llamadas. Guarda tres mensajes y olvida el resto.</p>
+                <div class="hero-actions">
+                    <a class="btn btn-accent" href={appUrl} target="_blank" rel="noopener noreferrer">Abrir Cartoony Chat</a>
+                    <a class="btn" href={repoUrl} target="_blank" rel="noopener noreferrer">Ver el repo en GitHub</a>
+                </div>
+                <p class="small hero-note">Gratis. Corre en el navegador y se instala en el celular. Sin tienda de apps.</p>
+            </div>
 
-        <Placeholder note="The first programs are in the workshop." />
+            <aside class="terminal" aria-label="Ejemplo de conversación">
+                <div class="terminal-head">
+                    <span>Cartoony Chat</span>
+                    <span>ejemplo</span>
+                </div>
+                <div class="terminal-body">
+                    <p class="chat-status">Texteando con @leo...</p>
+                    <div class="chat-lines" aria-hidden="true">
+                        <p><span class="arrow">&gt;&gt;</span> nos vemos a las 8</p>
+                        <p class="received"><span class="dash">-</span> listo</p>
+                        <p><span class="arrow">&gt;&gt;</span> te escribo cuando salga</p>
+                    </div>
+                    <div class="chat-input" aria-hidden="true">
+                        <span class="arrow">&gt;&gt;</span>
+                        <span class="prompt">Escribe...</span>
+                    </div>
+                </div>
+                <div class="terminal-foot">Solo quedan los últimos 3 mensajes. El resto se descarta.</div>
+            </aside>
+        </section>
+
+        <section class="container" aria-label="Datos del chat">
+            <div class="metrics">
+                <div class="metric">
+                    <div class="label">Historial</div>
+                    <div class="value">3 mensajes por conversación</div>
+                </div>
+                <div class="metric">
+                    <div class="label">Por mensaje</div>
+                    <div class="value">Hasta 180 caracteres</div>
+                </div>
+                <div class="metric">
+                    <div class="label">Contenido</div>
+                    <div class="value">Solo texto, nada más</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="container section" id="como-funciona">
+            <div class="section-head">
+                <div>
+                    <p class="kicker">Cómo funciona</p>
+                    <h2 class="h2">Tres pasos y listo.</h2>
+                </div>
+                <p class="small head-note">No hay feed, ni muro, ni mensajes viejos que rescatar. La conversación pasa y se va.</p>
+            </div>
+
+            <div class="steps">
+                <article class="step">
+                    <div class="num">01</div>
+                    <h3 class="h3">Crea tu cuenta</h3>
+                    <p>Un usuario y una contraseña de al menos 8 caracteres. No pide teléfono ni correo.</p>
+                </article>
+                <article class="step">
+                    <div class="num">02</div>
+                    <h3 class="h3">Comparte tu código</h3>
+                    <p>Cada cuenta tiene un código fijo y otro temporal que cambia cada 2 minutos. Quien tenga tu código te agrega, y el contacto queda para los dos.</p>
+                </article>
+                <article class="step">
+                    <div class="num">03</div>
+                    <h3 class="h3">Escribe</h3>
+                    <p>El mensaje le llega al instante a quien esté conectado. Solo se conservan los últimos tres mensajes de cada charla, en memoria.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="container section" id="que-puedes-hacer">
+            <div class="section-head">
+                <div>
+                    <p class="kicker">Qué puedes hacer</p>
+                    <h2 class="h2">Lo esencial, sin adornos.</h2>
+                </div>
+                <p class="small head-note">Texto corto, contactos con código y control para dejar de leer a quien molesta.</p>
+            </div>
+
+            <div class="features">
+                <article class="feature">
+                    <p class="feature-tag">Tiempo real</p>
+                    <h3 class="h3">Conversar al instante</h3>
+                    <p>Los mensajes viajan por WebSocket y llegan apenas se envían. El punto junto al nombre indica quién está en línea.</p>
+                </article>
+                <article class="feature">
+                    <p class="feature-tag">Dos códigos</p>
+                    <h3 class="h3">Compartir sin regalar tu fijo</h3>
+                    <p>El código fijo sirve para quien quieres tener cerca. El temporal cambia cada 2 minutos y el anterior se acepta 2 minutos más.</p>
+                </article>
+                <article class="feature">
+                    <p class="feature-tag">Contactos</p>
+                    <h3 class="h3">Agregar es mutuo</h3>
+                    <p>Si alguien te agrega con tu código, también aparece en tu lista. Los contactos se ordenan por nombre.</p>
+                </article>
+                <article class="feature">
+                    <p class="feature-tag">Bloqueo</p>
+                    <h3 class="h3">Silencio sin aviso</h3>
+                    <p>Bloquea a un contacto y sus mensajes se descartan sin avisarle. Lo desbloqueas desde Configuración cuando quieras.</p>
+                </article>
+                <article class="feature">
+                    <p class="feature-tag">Lista</p>
+                    <h3 class="h3">Eliminar contactos</h3>
+                    <p>Si ya no quieres ver a alguien en la lista, lo eliminas. Para volver a hablar, se agregan otra vez con el código.</p>
+                </article>
+                <article class="feature">
+                    <p class="feature-tag">Apariencia</p>
+                    <h3 class="h3">Tema claro u oscuro</h3>
+                    <p>Elige claro, oscuro o el del sistema. La app recuerda lo que elijas.</p>
+                </article>
+                <article class="feature">
+                    <p class="feature-tag">Celular</p>
+                    <h3 class="h3">Lista y chat a pantalla completa</h3>
+                    <p>En pantallas pequeñas ves primero los contactos y luego la conversación, con botón para volver.</p>
+                </article>
+                <article class="feature">
+                    <p class="feature-tag">Instalable</p>
+                    <h3 class="h3">Como una app, sin tienda</h3>
+                    <p>En Android, «Instalar app» desde Chrome. En iPhone, Compartir → «Agregar a pantalla de inicio». Se abre a pantalla completa y conserva la sesión.</p>
+                </article>
+                <article class="feature">
+                    <p class="feature-tag">Escritorio</p>
+                    <h3 class="h3">Ventana flotante en Tauri</h3>
+                    <p>El cliente de escritorio vive en una ventana pequeña siempre encima, sin bordes. Se cambia de esquina y se ajusta el tamaño entre 70 % y 160 % desde Configuración.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="container section faq" id="preguntas">
+            <div class="section-head">
+                <div>
+                    <p class="kicker">Preguntas</p>
+                    <h2 class="h2">Lo que suelen preguntar.</h2>
+                </div>
+            </div>
+
+            <details>
+                <summary>¿Los mensajes quedan guardados?</summary>
+                <p>No en una base de datos. El servidor guarda en memoria los últimos tres mensajes de cada conversación y los pierde cuando se reinicia. No hay historial más allá de eso.</p>
+            </details>
+            <details>
+                <summary>¿Puedo escribirle a cualquiera?</summary>
+                <p>No. Solo a tus contactos, y a un contacto se llega con un código. Si alguien no tiene tu código fijo ni el temporal, no puede agregarte.</p>
+            </details>
+            <details>
+                <summary>¿Qué pasa si bloqueo a alguien?</summary>
+                <p>Sus mensajes se descartan sin aviso. La otra persona no recibe ningún error. Puedes desbloquearla desde Configuración.</p>
+            </details>
+            <details>
+                <summary>¿Los mensajes son privados?</summary>
+                <p>Viajan cifrados por HTTPS y WSS. No hay cifrado de extremo a extremo: el servidor los ve mientras están entre los últimos tres. No hay anuncios ni se guarda un archivo de conversaciones.</p>
+            </details>
+            <details>
+                <summary>¿Las contraseñas están seguras?</summary>
+                <p>Se guardan como hash scrypt, nunca en texto plano. La sesión dura 30 días y los intentos repetidos de entrada o de registro se frenan temporalmente.</p>
+            </details>
+            <details>
+                <summary>¿Cómo está hecho?</summary>
+                <p>Servidor en Node.js 22 con TypeScript, SQLite para cuentas y contactos, y WebSocket para los mensajes. El cliente web es TypeScript con Vite y se instala como PWA. El código del servidor está en <a href={repoUrl} target="_blank" rel="noopener noreferrer">GitHub</a>.</p>
+            </details>
+        </section>
+
+        <section class="container section" aria-label="Abrir Cartoony Chat">
+            <div class="cta">
+                <div>
+                    <p class="kicker">Pruébalo</p>
+                    <h2 class="h2">Solo necesitas un usuario y una contraseña.</h2>
+                    <p class="lead">Entra desde el navegador o instálalo en el celular. Si quieres mirar por dentro, el código del servidor está en el repo.</p>
+                </div>
+                <div class="cta-actions">
+                    <a class="btn btn-accent" href={appUrl} target="_blank" rel="noopener noreferrer">Abrir Cartoony Chat</a>
+                    <a class="btn" href={repoUrl} target="_blank" rel="noopener noreferrer">Ver el repo en GitHub</a>
+                    <p class="small">Más programas de Cartoony Series van en camino.</p>
+                </div>
+            </div>
+        </section>
     </main>
 
     <Footer />
 </Layout>
+
+<style>
+    .hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1.12fr) minmax(300px, 0.88fr);
+        gap: clamp(2.5rem, 6vw, 5rem);
+        align-items: center;
+        padding-block: clamp(4rem, 9vw, 7rem);
+    }
+    .hero-copy .kicker { margin-bottom: 1.2rem; }
+    .hero .h1 { margin-bottom: 1.5rem; }
+    .hero .lead { margin-bottom: 2rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+    .hero-note { margin-top: 1rem; max-width: 44ch; }
+
+    .terminal {
+        border: 1px solid var(--border);
+        border-radius: var(--radius-card);
+        background: var(--surface);
+        overflow: hidden;
+    }
+    .terminal-head {
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 0.8rem 1rem;
+        border-bottom: 1px solid var(--border);
+        font-size: 0.64rem;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--secondary);
+    }
+    .terminal-body {
+        display: grid;
+        gap: 1rem;
+        padding: 1.2rem 1.25rem 1.4rem;
+    }
+    .chat-status {
+        margin: 0;
+        color: var(--accent-text);
+        font-size: 0.78rem;
+    }
+    .chat-lines {
+        display: grid;
+        gap: 0.55rem;
+        font-size: 0.86rem;
+        line-height: 1.5;
+    }
+    .chat-lines p { margin: 0; overflow-wrap: anywhere; }
+    .chat-lines .received { color: var(--text-soft); }
+    .arrow { color: var(--accent-text); margin-right: 0.35rem; }
+    .dash { color: var(--secondary); margin-right: 0.35rem; }
+    .chat-input {
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+        padding-top: 0.85rem;
+        border-top: 1px solid var(--border);
+        color: var(--secondary);
+        font-size: 0.86rem;
+    }
+    .chat-input .arrow { margin-right: 0; }
+    .terminal-foot {
+        border-top: 1px solid var(--border);
+        padding: 0.8rem 1rem;
+        font-size: 0.68rem;
+        line-height: 1.55;
+        color: var(--secondary);
+    }
+
+    .metrics {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        border-block: 1px solid var(--border);
+    }
+    .metric { padding: 1.4rem 0; }
+    .metric + .metric {
+        border-left: 1px solid var(--border);
+        padding-left: 1.5rem;
+    }
+    .metric .label {
+        font-size: 0.64rem;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--secondary);
+    }
+    .metric .value {
+        margin-top: 0.35rem;
+        font-size: 1.02rem;
+        line-height: 1.35;
+    }
+
+    .section {
+        padding-block: clamp(4rem, 8vw, 6.5rem);
+        border-bottom: 1px solid var(--border);
+    }
+    .section-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: end;
+        gap: 2rem;
+        margin-bottom: 2.5rem;
+    }
+    .section-head .kicker { margin-bottom: 0.65rem; }
+    .head-note { max-width: 36ch; }
+
+    .steps {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        border-top: 1px solid var(--border);
+    }
+    .step { padding: 1.6rem 1.6rem 0 0; }
+    .step + .step {
+        border-left: 1px solid var(--border);
+        padding-left: 1.6rem;
+    }
+    .step .num {
+        font-size: 0.68rem;
+        letter-spacing: 0.18em;
+        color: var(--accent-text);
+    }
+    .step h3 { margin: 0.6rem 0 0.45rem; }
+    .step p {
+        margin: 0;
+        font-size: 0.9rem;
+        line-height: 1.6;
+        color: var(--text-soft);
+    }
+
+    .features {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        border-top: 1px solid var(--border);
+    }
+    .feature {
+        padding: 1.5rem 1.25rem 1.5rem 0;
+        border-bottom: 1px solid var(--border);
+    }
+    .feature:nth-child(3n + 2),
+    .feature:nth-child(3n) {
+        border-left: 1px solid var(--border);
+        padding-left: 1.25rem;
+    }
+    .feature:nth-child(3n) { padding-right: 0; }
+    .feature-tag {
+        margin: 0 0 0.55rem;
+        font-size: 0.64rem;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--secondary);
+    }
+    .feature h3 { margin: 0 0 0.4rem; }
+    .feature p:last-child {
+        margin: 0;
+        font-size: 0.88rem;
+        line-height: 1.6;
+        color: var(--text-soft);
+    }
+
+    .faq details {
+        border-top: 1px solid var(--border);
+        padding: 1.05rem 0;
+    }
+    .faq details:last-child { border-bottom: 1px solid var(--border); }
+    .faq summary {
+        cursor: pointer;
+        list-style: none;
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+        font-size: 0.94rem;
+    }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after { content: "+"; color: var(--accent-text); }
+    .faq details[open] summary::after { content: "−"; }
+    .faq p {
+        margin: 0.8rem 0 0;
+        max-width: 72ch;
+        font-size: 0.87rem;
+        line-height: 1.65;
+        color: var(--text-soft);
+    }
+
+    .cta {
+        display: grid;
+        grid-template-columns: minmax(0, 1.1fr) minmax(240px, 0.75fr);
+        gap: clamp(2rem, 5vw, 4rem);
+        padding: clamp(1.5rem, 4vw, 2.6rem);
+        border: 1px solid var(--border);
+        border-top: 3px solid var(--accent);
+        background: var(--accent-soft);
+    }
+    .cta h2 { margin: 0.55rem 0 1rem; }
+    .cta .lead { color: var(--text-soft); }
+    .cta-actions {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        gap: 1rem;
+        border-left: 1px solid var(--border);
+        padding-left: clamp(1.5rem, 3vw, 2.5rem);
+    }
+    .cta-actions .btn { width: 100%; }
+    .cta-actions .small { margin: 0; }
+
+    @media (max-width: 880px) {
+        .hero, .cta { grid-template-columns: 1fr; }
+        .hero { padding-block: 3rem 3.5rem; }
+        .metrics { grid-template-columns: 1fr; }
+        .metric + .metric {
+            border-left: 0;
+            border-top: 1px solid var(--border);
+            padding-left: 0;
+        }
+        .steps { grid-template-columns: 1fr; }
+        .step { padding: 1.3rem 0; }
+        .step + .step {
+            border-left: 0;
+            border-top: 1px solid var(--border);
+            padding-left: 0;
+        }
+        .features { grid-template-columns: 1fr; }
+        .feature,
+        .feature:nth-child(3n + 2),
+        .feature:nth-child(3n) {
+            border-left: 0;
+            padding: 1.3rem 0;
+        }
+        .section-head { display: block; }
+        .section-head .h2 { margin-top: 0.5rem; }
+        .cta-actions {
+            border-left: 0;
+            border-top: 1px solid var(--border);
+            padding-left: 0;
+            padding-top: 1.5rem;
+        }
+    }
+</style>
